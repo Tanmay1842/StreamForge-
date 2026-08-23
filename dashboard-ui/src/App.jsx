@@ -50,6 +50,43 @@ function App() {
 </div>
 
       </section>
+      <section className="worker-section">
+
+  <h2>WORKER STATUS</h2>
+
+  <div className="worker-table">
+
+    <div className="worker-row worker-header">
+      <span>WORKER</span>
+      <span>STATUS</span>
+      <span>EVENTS / SEC</span>
+      <span>PARTITION</span>
+    </div>
+
+    <div className="worker-row">
+      <span>Worker 1</span>
+      <span className="healthy">● Healthy</span>
+      <span>420</span>
+      <span>0 - 3</span>
+    </div>
+
+    <div className="worker-row">
+      <span>Worker 2</span>
+      <span className="healthy">● Healthy</span>
+      <span>410</span>
+      <span>4 - 7</span>
+    </div>
+
+    <div className="worker-row">
+      <span>Worker 3</span>
+      <span className="healthy">● Healthy</span>
+      <span>420</span>
+      <span>8 - 11</span>
+    </div>
+
+  </div>
+
+</section>
 
     </div>
   )
