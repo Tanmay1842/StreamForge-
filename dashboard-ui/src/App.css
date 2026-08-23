@@ -316,3 +316,44 @@
     padding: 4px;
   }
 }
+
+.partition-section {
+  margin-top: 25px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.partition-section h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.partition-table {
+  width: 100%;
+}
+
+.partition-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.5fr 1fr;
+  padding: 16px;
+  border-bottom: 1px solid #334155;
+  align-items: center;
+}
+
+.partition-row:last-child {
+  border-bottom: none;
+}
+
+.partition-header {
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.active {
+  color: #4ade80;
+  font-weight: bold;
+}

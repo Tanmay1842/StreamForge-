@@ -87,6 +87,64 @@ function App() {
   </div>
 
 </section>
+<section className="partition-section">
+
+  <h2>KAFKA PARTITIONS</h2>
+
+  <div className="partition-table">
+
+    <div className="partition-row partition-header">
+      <span>PARTITION</span>
+      <span>WORKER</span>
+      <span>EVENTS / SEC</span>
+      <span>STATUS</span>
+    </div>
+
+    <div className="partition-row">
+      <span>0</span>
+      <span>Worker 1</span>
+      <span>105</span>
+      <span className="active">● Active</span>
+    </div>
+
+    <div className="partition-row">
+      <span>1</span>
+      <span>Worker 1</span>
+      <span>98</span>
+      <span className="active">● Active</span>
+    </div>
+
+    <div className="partition-row">
+      <span>2</span>
+      <span>Worker 2</span>
+      <span>112</span>
+      <span className="active">● Active</span>
+    </div>
+
+    <div className="partition-row">
+      <span>3</span>
+      <span>Worker 2</span>
+      <span>95</span>
+      <span className="active">● Active</span>
+    </div>
+
+    <div className="partition-row">
+      <span>4</span>
+      <span>Worker 3</span>
+      <span>110</span>
+      <span className="active">● Active</span>
+    </div>
+
+    <div className="partition-row">
+      <span>5</span>
+      <span>Worker 3</span>
+      <span>102</span>
+      <span className="active">● Active</span>
+    </div>
+
+  </div>
+
+</section>
 
     </div>
   )
