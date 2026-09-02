@@ -1,0 +1,33 @@
+services:
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      BOOTSTRAP_SERVERS: kafka:29092
+      AUTO_OFFSET_RESET: earliest
+      ROCKSDB_PATH: /var/lib/streamforge
+      WORKER_METRICS_PORT: "0"
+    volumes:
+      - worker_state:/var/lib/streamforge
+    depends_on:
+      kafka:
+        condition: service_healthy
+    profiles: ["workers"]
+  bytewax:
+    build:
+      context: .
+      dockerfile: bytewax/Dockerfile
+    environment:
+      BYTEWAX_BOOTSTRAP_SERVERS: kafka:29092
+      RAW_TOPIC: ${RAW_TOPIC:-truck.telemetry.raw}
+      BYTEWAX_OUTPUT_TOPIC: ${BYTEWAX_OUTPUT_TOPIC:-truck.telemetry.bytewax.normalized}
+      BYTEWAX_CONSUMER_GROUP: ${BYTEWAX_CONSUMER_GROUP:-streamforge-bytewax}
+      BYTEWAX_AUTO_OFFSET_RESET: ${BYTEWAX_AUTO_OFFSET_RESET:-earliest}
+    depends_on:
+      kafka:
+        condition: service_healthy
+    profiles: ["bytewax"]
+
+volumes:
+  worker_state:
